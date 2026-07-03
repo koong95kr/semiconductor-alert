@@ -1,0 +1,200 @@
+{
+  "version": "0.5",
+  "updated_at": "2026-07-02T00:00:00Z",
+  "cases": [
+    {
+      "case_id": "2026-07-02_meta_cloud",
+      "date": "2026-07-02",
+      "title": "Meta Cloud Entry Announcement Sparks Supply Glut Fears",
+      "event_type": ["hyperscaler_capex", "supply_glut_fear"],
+      "trigger_source": "Bloomberg (Original Report)",
+      "ontology_path": ["meta", "cloud_entry", "supply_glut"],
+      "market_reaction": {
+        "samsung_electronics": {"d0": -7.15, "d3": null, "d10": null},
+        "sk_hynix": {"d0": -9.3, "d3": null, "d10": null},
+        "micron": {"d0": -10.6, "d3": null, "d10": null},
+        "sox_index": {"d0": -6.27},
+        "kospi": {"d0": -5.86}
+      },
+      "context": "Meta announced cloud computing service expansion. Market worried about AI chip oversupply.",
+      "divergence": false,
+      "lessons": "Hyperscaler's shift from demand-driven to supply-glut narrative triggers immediate memory chip selloff"
+    },
+    {
+      "case_id": "2025-04-15_nvidia_beat",
+      "date": "2025-04-15",
+      "title": "Nvidia Q1 2025 Earnings Beat Expectations",
+      "event_type": ["ai_demand_surge", "demand_driven"],
+      "trigger_source": "Nvidia Earnings Report",
+      "ontology_path": ["nvidia", "ai_capex", "demand_surge"],
+      "market_reaction": {
+        "samsung_electronics": {"d0": 5.2, "d3": 8.1, "d10": 11.5},
+        "sk_hynix": {"d0": 4.8, "d3": 7.3, "d10": 10.2},
+        "micron": {"d0": 3.9, "d3": 5.7, "d10": 8.4},
+        "tsmc": {"d0": 6.1, "d3": 9.2, "d10": 12.8},
+        "sox_index": {"d0": 4.32}
+      },
+      "context": "Nvidia's record Q1 earnings driven by sustained AI demand from hyperscalers. Supply expected tight.",
+      "divergence": false,
+      "lessons": "Strong AI earnings by GPU leader supports entire semiconductor supply chain, especially memory"
+    },
+    {
+      "case_id": "2025-10-20_tsmc_capex",
+      "date": "2025-10-20",
+      "title": "TSMC Announces Largest Capex Increase in History",
+      "event_type": ["hyperscaler_capex", "capacity_expansion"],
+      "trigger_source": "TSMC Investor Conference",
+      "ontology_path": ["tsmc", "ai_capex", "demand_surge"],
+      "market_reaction": {
+        "samsung_electronics": {"d0": 2.1, "d3": 3.5, "d10": 5.8},
+        "sk_hynix": {"d0": 1.9, "d3": 3.1, "d10": 5.2},
+        "asml": {"d0": 4.2, "d3": 6.8, "d10": 9.1},
+        "applied_materials": {"d0": 3.8, "d3": 6.1, "d10": 8.5},
+        "sox_index": {"d0": 2.85}
+      },
+      "context": "TSMC's aggressive capex signals continued AI demand strength. Equipment makers benefit.",
+      "divergence": false,
+      "lessons": "TSMC capex growth positive for entire semiconductor equipment and materials supply chain"
+    },
+    {
+      "case_id": "2024-08-02_memory_glut",
+      "date": "2024-08-02",
+      "title": "Memory Chip Oversupply Concerns Emerge",
+      "event_type": ["supply_glut_fear", "demand_weakness"],
+      "trigger_source": "Analyst Report - Gartner",
+      "ontology_path": ["supply_glut", "micron", "sk_hynix"],
+      "market_reaction": {
+        "samsung_electronics": {"d0": -4.3, "d3": -6.2, "d10": -8.5},
+        "sk_hynix": {"d0": -5.1, "d3": -7.8, "d10": -10.2},
+        "micron": {"d0": -6.2, "d3": -9.1, "d10": -12.3},
+        "sox_index": {"d0": -2.15},
+        "kospi": {"d0": -3.42}
+      },
+      "context": "2024 Q2 showed first signs of memory oversupply. Production exceeds demand expectations.",
+      "divergence": false,
+      "lessons": "Memory oversupply episodes hit Korean suppliers (Samsung, SK) harder than US (Micron)"
+    },
+    {
+      "case_id": "2025-01-10_ai_investment_surge",
+      "date": "2025-01-10",
+      "title": "Hyperscalers Announce Record 2025 AI Infrastructure Spending",
+      "event_type": ["ai_capex", "demand_surge"],
+      "trigger_source": "Multiple Earnings Calls (Google, Amazon, Microsoft)",
+      "ontology_path": ["google", "amazon", "microsoft", "ai_capex"],
+      "market_reaction": {
+        "samsung_electronics": {"d0": 6.8, "d3": 10.2, "d10": 14.1},
+        "sk_hynix": {"d0": 7.2, "d3": 10.8, "d10": 15.3},
+        "micron": {"d0": 8.1, "d3": 12.1, "d10": 16.8},
+        "nvidia": {"d0": 9.5, "d3": 13.2, "d10": 18.5},
+        "tsmc": {"d0": 7.4, "d3": 11.1, "d10": 15.6}
+      },
+      "context": "All major hyperscalers committed to massive CapEx. Memory demand expected to remain strong through 2025.",
+      "divergence": false,
+      "lessons": "Synchronized hyperscaler capex announcements signal strong memory demand environment"
+    },
+    {
+      "case_id": "2024-12-01_hynix_production_halt",
+      "date": "2024-12-01",
+      "title": "SK Hynix Announces Temporary Production Adjustment",
+      "event_type": ["supply_reduction", "oversupply_management"],
+      "trigger_source": "SK Hynix Press Release",
+      "ontology_path": ["sk_hynix", "supply_glut"],
+      "market_reaction": {
+        "samsung_electronics": {"d0": 3.2, "d3": 4.8, "d10": 6.1},
+        "sk_hynix": {"d0": 2.8, "d3": 4.2, "d10": 5.5},
+        "micron": {"d0": 4.1, "d3": 6.2, "d10": 8.1},
+        "sox_index": {"d0": 1.91}
+      },
+      "context": "SK Hynix proactively cuts production to manage inventory. Market sees as positive signal.",
+      "divergence": false,
+      "lessons": "Supply-side management by memory makers reduces glut risk and supports pricing"
+    },
+    {
+      "case_id": "2025-06-05_samsung_hbm_win",
+      "date": "2025-06-05",
+      "title": "Samsung Wins Major HBM Orders from Hyperscaler",
+      "event_type": ["demand_surge", "product_win"],
+      "trigger_source": "Samsung Electronics (Rumored)",
+      "ontology_path": ["samsung_electronics", "demand_surge"],
+      "market_reaction": {
+        "samsung_electronics": {"d0": 8.2, "d3": 11.5, "d10": 14.8},
+        "sk_hynix": {"d0": -2.1, "d3": -3.2, "d10": -4.5},
+        "micron": {"d0": 0.8, "d3": 1.2, "d10": 1.8},
+        "sox_index": {"d0": 3.12}
+      },
+      "context": "Samsung secures HBM orders from major AI player. Positive for Samsung, negative for SK Hynix (competitor).",
+      "divergence": true,
+      "lessons": "HBM competition can create divergence between Samsung and SK Hynix despite same industry tailwinds"
+    },
+    {
+      "case_id": "2025-02-14_intel_foundry_update",
+      "date": "2025-02-14",
+      "title": "Intel Foundry Services Shows Progress on Advanced Nodes",
+      "event_type": ["capacity_expansion", "foundry_competition"],
+      "trigger_source": "Intel Investor Conference",
+      "ontology_path": ["intel", "tsmc", "foundry_competition"],
+      "market_reaction": {
+        "intel": {"d0": 5.1, "d3": 7.3, "d10": 9.8},
+        "tsmc": {"d0": -1.2, "d3": -1.8, "d10": -2.5},
+        "samsung_electronics": {"d0": 1.1, "d3": 1.6, "d10": 2.2},
+        "asml": {"d0": 0.9, "d3": 1.3, "d10": 1.8}
+      },
+      "context": "Intel's foundry progress concerns TSMC's dominance. Market sees increased competition.",
+      "divergence": true,
+      "lessons": "Foundry competition creates divergence: positive for Intel, negative for TSMC"
+    },
+    {
+      "case_id": "2024-09-18_export_control_fear",
+      "date": "2024-09-18",
+      "title": "US Considers New Export Controls on Advanced Chips",
+      "event_type": ["geopolitical_risk", "supply_disruption"],
+      "trigger_source": "Reuters - Government Sources",
+      "ontology_path": ["tsmc", "samsung_electronics", "export_control"],
+      "market_reaction": {
+        "samsung_electronics": {"d0": -3.2, "d3": -4.8, "d10": -5.5},
+        "sk_hynix": {"d0": -2.8, "d3": -4.1, "d10": -4.8},
+        "tsmc": {"d0": -4.5, "d3": -6.8, "d10": -8.2},
+        "intel": {"d0": 1.5, "d3": 2.3, "d10": 3.1},
+        "sox_index": {"d0": -1.82}
+      },
+      "context": "Export control talks create uncertainty for non-US suppliers (TSMC, Samsung). Positive for Intel.",
+      "divergence": true,
+      "lessons": "Geopolitical risk creates divergence: positive for domestic (US) players, negative for Asia"
+    },
+    {
+      "case_id": "2025-05-20_ai_server_design_shift",
+      "date": "2025-05-20",
+      "title": "Major Hyperscalers Shift to Custom AI Processors",
+      "event_type": ["demand_shift", "custom_chip_trend"],
+      "trigger_source": "Multiple Tech News Reports",
+      "ontology_path": ["google", "amazon", "custom_chip", "tsmc"],
+      "market_reaction": {
+        "nvidia": {"d0": -5.2, "d3": -8.1, "d10": -11.2},
+        "tsmc": {"d0": 2.1, "d3": 3.2, "d10": 4.5},
+        "samsung_electronics": {"d0": 1.8, "d3": 2.7, "d10": 3.8},
+        "broadcom": {"d0": -2.1, "d3": -3.2, "d10": -4.5},
+        "sox_index": {"d0": -0.95}
+      },
+      "context": "Hyperscalers reduce Nvidia GPU dependency in favor of custom AI chips. Positive for foundries.",
+      "divergence": true,
+      "lessons": "Custom chip trend negative for GPU makers (Nvidia), positive for foundries (TSMC)"
+    },
+    {
+      "case_id": "2024-11-08_china_ai_restrictions",
+      "date": "2024-11-08",
+      "title": "China Loosens AI Chip Restrictions Amid Competition Pressure",
+      "event_type": ["regulatory_change", "market_opportunity"],
+      "trigger_source": "Chinese Government Announcement",
+      "ontology_path": ["tsmc", "samsung_electronics", "china_market"],
+      "market_reaction": {
+        "tsmc": {"d0": 3.8, "d3": 5.7, "d10": 7.2},
+        "samsung_electronics": {"d0": 2.1, "d3": 3.2, "d10": 4.1},
+        "micron": {"d0": 1.9, "d3": 2.8, "d10": 3.6},
+        "sox_index": {"d0": 2.15}
+      },
+      "context": "China opens market for foreign AI chips. Positive for TSMC, Samsung exposure to China.",
+      "divergence": false,
+      "lessons": "Chinese market opening broadens demand for advanced chips, positive for all suppliers"
+    }
+  ]
+}

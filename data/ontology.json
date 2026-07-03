@@ -1,0 +1,326 @@
+{
+  "version": "0.5",
+  "updated_at": "2026-07-02T00:00:00Z",
+  "nodes": [
+    {
+      "id": "meta",
+      "name": "Meta",
+      "type": "hyperscaler",
+      "aliases": ["Meta", "Facebook", "meta platforms"]
+    },
+    {
+      "id": "nvidia",
+      "name": "Nvidia",
+      "type": "hyperscaler",
+      "aliases": ["Nvidia", "NVDA"]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "type": "hyperscaler",
+      "aliases": ["Amazon", "AWS", "AMZN"]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "type": "hyperscaler",
+      "aliases": ["Microsoft", "MSFT"]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "type": "hyperscaler",
+      "aliases": ["Google", "Alphabet", "GOOGL", "Gemini"]
+    },
+    {
+      "id": "micron",
+      "name": "Micron",
+      "type": "memory",
+      "aliases": ["Micron", "MU", "Micron Technology"]
+    },
+    {
+      "id": "sk_hynix",
+      "name": "SK Hynix",
+      "type": "memory",
+      "aliases": ["SK Hynix", "Hynix", "SKH"]
+    },
+    {
+      "id": "samsung_electronics",
+      "name": "Samsung Electronics",
+      "type": "memory",
+      "aliases": ["Samsung Electronics", "Samsung", "SSNLF"]
+    },
+    {
+      "id": "tsmc",
+      "name": "TSMC",
+      "type": "foundry",
+      "aliases": ["TSMC", "Taiwan Semiconductor", "TSM"]
+    },
+    {
+      "id": "intel",
+      "name": "Intel",
+      "type": "foundry",
+      "aliases": ["Intel", "INTC"]
+    },
+    {
+      "id": "amd",
+      "name": "AMD",
+      "type": "fabless",
+      "aliases": ["AMD", "Advanced Micro", "Advanced Micro Devices", "Advanced Micro Devices Inc"]
+    },
+    {
+      "id": "qualcomm",
+      "name": "Qualcomm",
+      "type": "fabless",
+      "aliases": ["Qualcomm", "QCOM"]
+    },
+    {
+      "id": "broadcom",
+      "name": "Broadcom",
+      "type": "fabless",
+      "aliases": ["Broadcom", "AVGO"]
+    },
+    {
+      "id": "asml",
+      "name": "ASML",
+      "type": "equipment",
+      "aliases": ["ASML", "ASML Holding"]
+    },
+    {
+      "id": "lam_research",
+      "name": "Lam Research",
+      "type": "equipment",
+      "aliases": ["Lam Research", "LRCX"]
+    },
+    {
+      "id": "applied_materials",
+      "name": "Applied Materials",
+      "type": "equipment",
+      "aliases": ["Applied Materials", "AMAT"]
+    },
+    {
+      "id": "coreweave",
+      "name": "CoreWeave",
+      "type": "neocloudcompute",
+      "aliases": ["CoreWeave", "coreweave"]
+    },
+    {
+      "id": "crusoe",
+      "name": "Crusoe Energy",
+      "type": "neocloudcompute",
+      "aliases": ["Crusoe", "Crusoe Energy"]
+    },
+    {
+      "id": "supply_glut",
+      "name": "공급과잉",
+      "type": "concept",
+      "aliases": ["supply glut", "과도 공급", "supply oversupply"]
+    },
+    {
+      "id": "demand_surge",
+      "name": "수요급증",
+      "type": "concept",
+      "aliases": ["demand surge", "급증", "수요 폭증"]
+    },
+    {
+      "id": "ai_capex",
+      "name": "AI CapEx",
+      "type": "concept",
+      "aliases": ["AI capex", "AI 투자", "AI capital expenditure"]
+    },
+    {
+      "id": "cloud_entry",
+      "name": "클라우드사업진출",
+      "type": "concept",
+      "aliases": ["cloud entry", "cloud business", "cloud expansion"]
+    },
+    {
+      "id": "sox_index",
+      "name": "Philadelphia Semiconductor Index",
+      "type": "market_index",
+      "aliases": ["SOX", "Philadelphia Semiconductor", "Semiconductor Index"]
+    },
+    {
+      "id": "jensen_huang",
+      "name": "Jensen Huang",
+      "type": "person",
+      "aliases": ["Jensen Huang", "Huang", "Nvidia CEO"]
+    },
+    {
+      "id": "mark_zuckerberg",
+      "name": "Mark Zuckerberg",
+      "type": "person",
+      "aliases": ["Mark Zuckerberg", "Zuckerberg", "Meta CEO"]
+    },
+    {
+      "id": "elon_musk",
+      "name": "Elon Musk",
+      "type": "person",
+      "aliases": ["Elon Musk", "Musk", "Tesla CEO"]
+    },
+    {
+      "id": "sundar_pichai",
+      "name": "Sundar Pichai",
+      "type": "person",
+      "aliases": ["Sundar Pichai", "Pichai", "Google CEO"]
+    },
+    {
+      "id": "sam_altman",
+      "name": "Sam Altman",
+      "type": "person",
+      "aliases": ["Sam Altman", "Altman", "OpenAI CEO"]
+    }
+  ],
+  "edges": [
+    {
+      "source": "meta",
+      "target": "cloud_entry",
+      "relation": "may_trigger",
+      "weight": 0.9
+    },
+    {
+      "source": "cloud_entry",
+      "target": "supply_glut",
+      "relation": "may_trigger",
+      "weight": 0.85
+    },
+    {
+      "source": "supply_glut",
+      "target": "micron",
+      "relation": "negative_pressure_on",
+      "weight": 0.64
+    },
+    {
+      "source": "supply_glut",
+      "target": "sk_hynix",
+      "relation": "negative_pressure_on",
+      "weight": 0.56
+    },
+    {
+      "source": "supply_glut",
+      "target": "samsung_electronics",
+      "relation": "negative_pressure_on",
+      "weight": 0.54
+    },
+    {
+      "source": "cloud_entry",
+      "target": "coreweave",
+      "relation": "threatens_demand",
+      "weight": 0.90
+    },
+    {
+      "source": "meta",
+      "target": "nvidia",
+      "relation": "demand_driver_of",
+      "weight": 0.60
+    },
+    {
+      "source": "amazon",
+      "target": "ai_capex",
+      "relation": "may_trigger",
+      "weight": 0.85
+    },
+    {
+      "source": "ai_capex",
+      "target": "nvidia",
+      "relation": "demand_driver_of",
+      "weight": 0.75
+    },
+    {
+      "source": "ai_capex",
+      "target": "asml",
+      "relation": "demand_driver_of",
+      "weight": 0.70
+    },
+    {
+      "source": "ai_capex",
+      "target": "tsmc",
+      "relation": "demand_driver_of",
+      "weight": 0.72
+    },
+    {
+      "source": "demand_surge",
+      "target": "micron",
+      "relation": "positive_pressure_on",
+      "weight": 0.68
+    },
+    {
+      "source": "demand_surge",
+      "target": "sk_hynix",
+      "relation": "positive_pressure_on",
+      "weight": 0.66
+    },
+    {
+      "source": "nvidia",
+      "target": "tsmc",
+      "relation": "competes_with",
+      "weight": 0.45
+    },
+    {
+      "source": "tsmc",
+      "target": "asml",
+      "relation": "supplies_from",
+      "weight": 0.8
+    },
+    {
+      "source": "intel",
+      "target": "applied_materials",
+      "relation": "supplies_from",
+      "weight": 0.75
+    },
+    {
+      "source": "samsung_electronics",
+      "target": "asml",
+      "relation": "supplies_from",
+      "weight": 0.78
+    },
+    {
+      "source": "jensen_huang",
+      "target": "nvidia",
+      "relation": "speaks_for",
+      "weight": 0.95
+    },
+    {
+      "source": "jensen_huang",
+      "target": "ai_capex",
+      "relation": "demand_driver_of",
+      "weight": 0.85
+    },
+    {
+      "source": "mark_zuckerberg",
+      "target": "meta",
+      "relation": "speaks_for",
+      "weight": 0.9
+    },
+    {
+      "source": "mark_zuckerberg",
+      "target": "ai_capex",
+      "relation": "demand_driver_of",
+      "weight": 0.8
+    },
+    {
+      "source": "elon_musk",
+      "target": "supply_glut",
+      "relation": "may_trigger",
+      "weight": 0.7
+    },
+    {
+      "source": "sundar_pichai",
+      "target": "google",
+      "relation": "speaks_for",
+      "weight": 0.92
+    },
+    {
+      "source": "sundar_pichai",
+      "target": "ai_capex",
+      "relation": "demand_driver_of",
+      "weight": 0.82
+    },
+    {
+      "source": "sam_altman",
+      "target": "ai_capex",
+      "relation": "demand_driver_of",
+      "weight": 0.75
+    }
+  ]
+}
