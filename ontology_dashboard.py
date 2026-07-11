@@ -3,9 +3,13 @@
 Streamlit 기반 노드/엣지 추가 및 관리
 """
 
+import os
 import streamlit as st
 import json
 import pandas as pd
+import requests
+from bs4 import BeautifulSoup
+from dotenv import load_dotenv
 from datetime import datetime
 from semiconductor_ontology import SemiconductorOntology
 from t12_ontology_proposal_pipeline import OntologyProposalPipeline
@@ -13,6 +17,9 @@ from t13_scheduler import get_scheduler
 from t14_graph_visualization import OntologyGraphVisualizer
 from t15_confidence_feedback import ConfidenceFeedbackSystem
 from t16_auto_approval import SmartAutoApprovalEngine
+from edge_proposal_pipeline import EdgeProposalPipeline
+
+load_dotenv()
 
 # 페이지 설정
 st.set_page_config(
@@ -20,6 +27,61 @@ st.set_page_config(
     page_icon="🔗",
     layout="wide"
 )
+
+st.markdown("""
+<style>
+@media (max-width: 768px) {
+    .block-container {
+        /* 상단 padding을 충분히 줘서 고정 헤더(메뉴바)에 제목이 가리지 않게 함 */
+        padding: 3.2rem 0.6rem 1.5rem 0.6rem !important;
+    }
+    /* 제목: line-height를 폰트 크기에 맞춰 같이 줄여야 줄바꿈 시 겹침(글자 깨짐)이 안 생김 */
+    h1 {
+        font-size: 1.25rem !important;
+        line-height: 1.4 !important;
+        margin: 0 0 0.4rem 0 !important;
+        overflow: visible !important;
+    }
+    h2, .stSubheader {
+        font-size: 1.05rem !important;
+        line-height: 1.4 !important;
+        margin: 0.3rem 0 !important;
+    }
+    /* 구분선/블록 간 여백 축소로 한 화면에 더 많이 표시 */
+    hr { margin: 0.4rem 0 !important; }
+    .element-container { margin-bottom: 0.15rem !important; }
+    /* 탭 목록: 가로 스크롤 + 탭 하나당 글자/여백 축소 */
+    .stTabs [data-baseweb="tab-list"] {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: 2px;
+    }
+    .stTabs [data-baseweb="tab"] {
+        font-size: 0.75rem;
+        padding: 6px 8px;
+        white-space: nowrap;
+    }
+    /* 컬럼(st.columns)이 세로로 쌓이지 않고 한 줄에 나란히 표시되도록 강제 */
+    [data-testid="stHorizontalBlock"] {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 0.3rem !important;
+    }
+    [data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 88px !important;
+    }
+    /* 메트릭: 좁은 컬럼 안에서도 읽히도록 글자 크기 축소 */
+    [data-testid="stMetricValue"] { font-size: 0.95rem !important; }
+    [data-testid="stMetricLabel"] { font-size: 0.68rem !important; }
+    /* 버튼 탭하기 편하도록 넓게 */
+    .stButton button { width: 100%; padding: 0.5rem; }
+    /* 데이터프레임/표: 폰트 축소, 가로 스크롤 유지 */
+    [data-testid="stDataFrame"] { font-size: 0.8rem; }
+}
+</style>
+""", unsafe_allow_html=True)
 
 st.title("🔗 반도체 온톨로지 관리 대시보드")
 st.markdown("---")
@@ -34,8 +96,38 @@ def load_pipeline():
     ontology = load_ontology()
     return OntologyProposalPipeline(ontology)
 
+@st.cache_resource
+def load_edge_pipeline():
+    ontology = load_ontology()
+    api_key = os.getenv("ANTHROPIC_API_KEY")
+    return EdgeProposalPipeline(ontology, api_key=api_key)
+
 ontology = load_ontology()
 pipeline = load_pipeline()
+edge_pipeline = load_edge_pipeline()
+
+
+def fetch_article_text(url: str) -> dict:
+    """뉴스 URL에서 제목과 본문 텍스트를 가져온다."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+    }
+    response = requests.get(url, headers=headers, timeout=10)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.content, "html.parser")
+
+    og_title = soup.find("meta", property="og:title")
+    title = og_title["content"].strip() if og_title else (soup.title.string.strip() if soup.title else "")
+
+    og_desc = soup.find("meta", property="og:description")
+    summary = og_desc["content"].strip() if og_desc else ""
+    if not summary:
+        paragraphs = [p.get_text(strip=True) for p in soup.find_all("p")]
+        summary = " ".join(paragraphs)[:1000]
+
+    return {"title": title, "summary": summary}
 
 # 탭 구성
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
@@ -44,14 +136,13 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
 
 # ===== TAB 1: 현황 =====
 with tab1:
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.metric("총 노드", len(ontology.nodes_by_id))
-    with col2:
-        st.metric("총 엣지", ontology.graph.number_of_edges())
-    with col3:
-        st.metric("평균 차수", f"{sum(dict(ontology.graph.degree()).values()) / len(ontology.nodes_by_id):.1f}")
+    st.subheader("요약")
+    summary_df = pd.DataFrame([
+        {"항목": "총 노드", "값": len(ontology.nodes_by_id)},
+        {"항목": "총 엣지", "값": ontology.graph.number_of_edges()},
+        {"항목": "평균 차수", "값": f"{sum(dict(ontology.graph.degree()).values()) / len(ontology.nodes_by_id):.1f}"},
+    ])
+    st.dataframe(summary_df, use_container_width=True, hide_index=True)
 
     st.subheader("노드 타입별 분포")
     type_counts = {}
@@ -59,9 +150,10 @@ with tab1:
         node_type = node.get('type', 'unknown')
         type_counts[node_type] = type_counts.get(node_type, 0) + 1
 
-    cols = st.columns(len(type_counts))
-    for i, (node_type, count) in enumerate(type_counts.items()):
-        cols[i].metric(node_type, count)
+    type_df = pd.DataFrame(
+        [{"타입": t, "개수": c} for t, c in type_counts.items()]
+    )
+    st.dataframe(type_df, use_container_width=True, hide_index=True)
 
     st.subheader("전체 노드 목록")
     node_list = []
@@ -233,8 +325,6 @@ with tab5:
     confidence_system = ConfidenceFeedbackSystem()
 
     # 제안 통계
-    col1, col2, col3, col4, col5 = st.columns(5)
-
     all_proposals = pipeline.get_all_proposals()
     pending = pipeline.get_pending_proposals()
     approved = [p for p in all_proposals if p['status'] == 'approved']
@@ -243,16 +333,14 @@ with tab5:
     # 신뢰도 통계
     conf_stats = confidence_system.get_confidence_stats()
 
-    with col1:
-        st.metric("대기 중", len(pending))
-    with col2:
-        st.metric("승인됨", len(approved))
-    with col3:
-        st.metric("거부됨", len(rejected))
-    with col4:
-        st.metric("총합", len(all_proposals))
-    with col5:
-        st.metric("평균 신뢰도", f"{conf_stats['average']:.0%}")
+    stats_df = pd.DataFrame([
+        {"항목": "대기 중", "값": len(pending)},
+        {"항목": "승인됨", "값": len(approved)},
+        {"항목": "거부됨", "값": len(rejected)},
+        {"항목": "총합", "값": len(all_proposals)},
+        {"항목": "평균 신뢰도", "값": f"{conf_stats['average']:.0%}"},
+    ])
+    st.dataframe(stats_df, use_container_width=True, hide_index=True)
 
     # 제안 입력 (뉴스에서 수동으로 추출)
     st.subheader("새 제안 수동 추가 (뉴스 URL)")
@@ -260,20 +348,79 @@ with tab5:
     col1, col2 = st.columns([3, 1])
 
     with col1:
-        article_title = st.text_input("뉴스 제목")
+        article_url = st.text_input("뉴스 URL", placeholder="https://...")
 
     with col2:
         if st.button("🔍 분석"):
-            if article_title:
-                articles = [{
-                    'title': article_title,
-                    'summary': '',
-                    'url': '',
-                    'pubdate': ''
-                }]
-                added = pipeline.extract_proposals_from_articles(articles)
-                st.success(f"{added}개 제안 추가됨")
-                st.cache_resource.clear()
+            if article_url:
+                try:
+                    fetched = fetch_article_text(article_url)
+                except Exception as e:
+                    st.error(f"❌ 기사를 가져오지 못했습니다: {e}")
+                else:
+                    st.info(f"**가져온 제목:** {fetched['title'] or '(제목 없음)'}")
+
+                    # 주가 영향 미리보기 (기존 온톨로지 엔티티 감지 + 영향권 전파)
+                    full_text = f"{fetched['title']} {fetched['summary']}"
+                    detected = ontology.detect_entities(full_text)
+
+                    st.markdown("**📊 주가 영향 미리보기**")
+                    if detected:
+                        detected_names = [ontology.get_node_info(nid).get('name', nid) for nid in detected]
+                        st.caption(f"감지된 기업/개념: {', '.join(detected_names)}")
+
+                        impact = ontology.propagate_impact(detected)
+                        if impact:
+                            impact_df = pd.DataFrame(
+                                [
+                                    {
+                                        "노드": ontology.get_node_info(nid).get('name', nid),
+                                        "타입": ontology.get_node_info(nid).get('type', ''),
+                                        "영향도": f"{score:.0%}",
+                                    }
+                                    for nid, score in sorted(impact.items(), key=lambda x: -x[1])
+                                ]
+                            )
+                            st.dataframe(impact_df, use_container_width=True, hide_index=True)
+                        else:
+                            st.info("감지는 됐지만, 이 노드에서 출발하는 영향 관계(엣지)가 온톨로지에 아직 없어서 파급 대상이 없습니다.")
+                    else:
+                        st.warning("⚠️ 온톨로지에 등록된 기업/개념이 기사에서 감지되지 않아 영향도를 계산할 수 없습니다.")
+
+                    # 관계(엣지) 자동 제안
+                    mode_label = "Claude 기반" if edge_pipeline.is_available() else "규칙 기반 (API 키 없음)"
+                    st.markdown(f"**🔗 관계(엣지) 제안 ({mode_label})**")
+                    if detected:
+                        edge_result = edge_pipeline.suggest_edges(
+                            fetched['title'], fetched['summary'], detected, article_url
+                        )
+                        if edge_result['status'] == 'ok' and edge_result['added']:
+                            st.success(f"✅ {edge_result['message']} — 아래 '대기 중인 관계 제안'에서 검토하세요")
+                        elif edge_result['status'] == 'ok':
+                            st.info("이 기사에서는 새로 제안할 관계를 찾지 못했습니다.")
+                        else:
+                            st.error(f"❌ {edge_result['message']}")
+                    else:
+                        st.caption("감지된 노드가 없어 관계를 제안할 수 없습니다.")
+
+                    st.markdown("---")
+
+                    # 신규 후보 발굴 (기존 로직)
+                    articles = [{
+                        'title': fetched['title'],
+                        'summary': fetched['summary'],
+                        'url': article_url,
+                        'pubdate': ''
+                    }]
+                    added = pipeline.extract_proposals_from_articles(articles)
+                    if added:
+                        st.success(f"{added}개 신규 제안 추가됨")
+                        st.balloons()
+                    else:
+                        st.info("신규 후보 없음 (이미 온톨로지에 있는 기업/개념이거나, 감지 대상 키워드가 기사에 없습니다)")
+                    st.cache_resource.clear()
+            else:
+                st.error("❌ URL을 입력하세요")
 
     st.markdown("---")
 
@@ -299,6 +446,20 @@ with tab5:
     filtered_pending = [p for p in pending if p['node'].get('confidence', 0.65) >= confidence_filter]
 
     if filtered_pending:
+        overview_df = pd.DataFrame([
+            {
+                "#": idx,
+                "이름": p['node']['name'],
+                "타입": p['node']['type'],
+                "신뢰도": f"{p['node'].get('confidence', 0.65):.0%}",
+                "출처": p['source_article']['title'][:40],
+                "제안 관계 수": len(p['suggested_relations']),
+            }
+            for idx, p in enumerate(filtered_pending, 1)
+        ])
+        st.dataframe(overview_df, use_container_width=True, hide_index=True)
+        st.caption("아래 항목을 펼쳐서 개별 승인/거부할 수 있습니다.")
+
         for idx, proposal in enumerate(filtered_pending, 1):
             node = proposal['node']
             article = proposal['source_article']
@@ -316,12 +477,19 @@ with tab5:
                 col1, col2 = st.columns([2, 1])
 
                 with col1:
-                    st.write(f"**출처:** {article['title'][:60]}")
-                    st.write(f"**타입:** {node['type']}")
-                    st.write(f"**제안 관계:** {len(proposal['suggested_relations'])}개")
+                    detail_df = pd.DataFrame([
+                        {"항목": "출처", "값": article['title'][:60]},
+                        {"항목": "타입", "값": node['type']},
+                        {"항목": "제안 관계", "값": f"{len(proposal['suggested_relations'])}개"},
+                    ])
+                    st.dataframe(detail_df, use_container_width=True, hide_index=True)
 
-                    for rel in proposal['suggested_relations']:
-                        st.caption(f"→ **{rel['target']}** ({rel['relation']}, {rel['weight']:.1f})")
+                    if proposal['suggested_relations']:
+                        rel_df = pd.DataFrame([
+                            {"대상": rel['target'], "관계": rel['relation'], "가중치": rel['weight']}
+                            for rel in proposal['suggested_relations']
+                        ])
+                        st.dataframe(rel_df, use_container_width=True, hide_index=True)
 
                 with col2:
                     st.write("**신뢰도 조정:**")
@@ -439,6 +607,47 @@ with tab5:
             })
 
         st.dataframe(pd.DataFrame(rejected_data), use_container_width=True)
+
+    st.markdown("---")
+
+    # 관계(엣지) 제안 검토 (Claude 또는 규칙 기반)
+    st.subheader("🔗 대기 중인 관계(엣지) 제안")
+
+    pending_edges = edge_pipeline.get_pending_proposals()
+
+    if pending_edges:
+        edge_overview_df = pd.DataFrame([
+            {
+                "#": i,
+                "출발": ontology.get_node_info(e['source']).get('name', e['source']),
+                "관계": e['relation'],
+                "도착": ontology.get_node_info(e['target']).get('name', e['target']),
+                "가중치": e['weight'],
+                "근거": e.get('reasoning', ''),
+                "출처": e['source_article'].get('title', '')[:30],
+            }
+            for i, e in enumerate(pending_edges, 1)
+        ])
+        st.dataframe(edge_overview_df, use_container_width=True, hide_index=True)
+
+        for e in pending_edges:
+            src_name = ontology.get_node_info(e['source']).get('name', e['source'])
+            tgt_name = ontology.get_node_info(e['target']).get('name', e['target'])
+            with st.expander(f"{src_name} → {tgt_name} ({e['relation']}, {e['weight']:.2f})"):
+                st.caption(e.get('reasoning', ''))
+                col_a, col_r = st.columns(2)
+                with col_a:
+                    if st.button("✅ 추가", key=f"edge_approve_{e['id']}"):
+                        result = edge_pipeline.approve_proposal(e['id'])
+                        st.success(result['message'])
+                        st.cache_resource.clear()
+                with col_r:
+                    if st.button("❌ 거부", key=f"edge_reject_{e['id']}"):
+                        edge_pipeline.reject_proposal(e['id'])
+                        st.warning("거부됨")
+                        st.cache_resource.clear()
+    else:
+        st.info("대기 중인 관계 제안이 없습니다. 위 '새 제안 수동 추가'에서 뉴스 URL을 분석하면 제안이 생성될 수 있습니다.")
 
 # ===== TAB 6: 스케줄러 =====
 with tab6:

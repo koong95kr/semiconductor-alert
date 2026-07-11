@@ -119,7 +119,8 @@ class AutoCollectionScheduler:
                 'https://feeds.bloomberg.com/markets/news/rss.xml',
                 'https://feeds.cnbc.com/id/100003114/rss.xml',
                 'https://feeds.reuters.com/reuters/technologyNews',
-                'https://seekingalpha.com/feed.xml'
+                'https://seekingalpha.com/feed.xml',
+                'https://news.google.com/rss/search?q=semiconductor+OR+AI+chip&hl=en-US&gl=US&ceid=US:en'
             ]
 
             try:
@@ -204,6 +205,11 @@ class AutoCollectionScheduler:
 
         self.scheduler.start()
 
+        # 다른 프로세스(대시보드)에서도 실행 상태를 판단할 수 있도록 기록
+        self.collection_history['interval_minutes'] = self.interval_minutes
+        self.collection_history['started_at'] = datetime.now().isoformat()
+        self._save_history()
+
         logger.info("\n" + "=" * 80)
         logger.info("✅ 스케줄러 시작됨")
         logger.info("=" * 80)
@@ -238,13 +244,36 @@ class AutoCollectionScheduler:
             logger.info(f"  마지막 실행: {self.collection_history['last_run']}")
 
     def get_status(self) -> dict:
-        """현재 상태 반환 (대시보드용)"""
+        """현재 상태 반환 (대시보드용)
+
+        스케줄러는 보통 별도 프로세스(`python t13_scheduler.py`)에서 실행되고,
+        대시보드는 자체 인스턴스를 새로 생성해 조회하므로 `self.scheduler.running`은
+        같은 프로세스에서 시작한 경우가 아니면 항상 False다. 따라서 기록 파일의
+        최근 활동 시각(마지막 실행/시작 시각)이 주기 대비 충분히 최근이면
+        실행 중으로 간주한다.
+        """
         pending = self.pipeline.get_pending_proposals() if self.pipeline else []
         all_proposals = self.pipeline.get_all_proposals() if self.pipeline else []
 
+        interval = self.collection_history.get('interval_minutes', self.interval_minutes)
+
+        if self.scheduler and self.scheduler.running:
+            is_running = True
+        else:
+            reference_times = [
+                self.collection_history.get('last_run'),
+                self.collection_history.get('started_at'),
+            ]
+            timestamps = [datetime.fromisoformat(t) for t in reference_times if t]
+            if timestamps:
+                elapsed_minutes = (datetime.now() - max(timestamps)).total_seconds() / 60
+                is_running = elapsed_minutes <= (interval * 2 + 2)
+            else:
+                is_running = False
+
         return {
-            'running': self.scheduler.running if self.scheduler else False,
-            'interval_minutes': self.interval_minutes,
+            'running': is_running,
+            'interval_minutes': interval,
             'total_runs': self.collection_history['total_runs'],
             'articles_collected': self.collection_history['articles_collected'],
             'proposals_generated': self.collection_history['proposals_generated'],
@@ -261,10 +290,17 @@ _scheduler_instance = None
 
 
 def get_scheduler(interval_minutes: int = 60) -> AutoCollectionScheduler:
-    """스케줄러 싱글톤 인스턴스 반환"""
+    """스케줄러 싱글톤 인스턴스 반환
+
+    대시보드처럼 `start()`를 호출하지 않고 상태 조회/수동 실행만 하는
+    호출자를 위해, 생성 시점에 `initialize()`를 수행해 ontology/news_alert/
+    pipeline을 준비해둔다. 이게 없으면 `collect_and_generate_proposals()`를
+    직접 호출했을 때 전부 None이라 NoneType 오류가 난다.
+    """
     global _scheduler_instance
     if _scheduler_instance is None:
         _scheduler_instance = AutoCollectionScheduler(interval_minutes)
+        _scheduler_instance.initialize()
     return _scheduler_instance
 
 

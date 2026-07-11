@@ -6,169 +6,373 @@
       "id": "meta",
       "name": "Meta",
       "type": "hyperscaler",
-      "aliases": ["Meta", "Facebook", "meta platforms"]
+      "aliases": [
+        "Meta",
+        "Facebook",
+        "meta platforms",
+        "메타"
+      ]
     },
     {
       "id": "nvidia",
       "name": "Nvidia",
       "type": "hyperscaler",
-      "aliases": ["Nvidia", "NVDA"]
+      "aliases": [
+        "Nvidia",
+        "NVDA",
+        "엔비디아"
+      ]
     },
     {
       "id": "amazon",
       "name": "Amazon",
       "type": "hyperscaler",
-      "aliases": ["Amazon", "AWS", "AMZN"]
+      "aliases": [
+        "Amazon",
+        "AWS",
+        "AMZN",
+        "아마존"
+      ]
     },
     {
       "id": "microsoft",
       "name": "Microsoft",
       "type": "hyperscaler",
-      "aliases": ["Microsoft", "MSFT"]
+      "aliases": [
+        "Microsoft",
+        "MSFT",
+        "마이크로소프트"
+      ]
     },
     {
       "id": "google",
       "name": "Google",
       "type": "hyperscaler",
-      "aliases": ["Google", "Alphabet", "GOOGL", "Gemini"]
+      "aliases": [
+        "Google",
+        "Alphabet",
+        "GOOGL",
+        "Gemini",
+        "구글"
+      ]
     },
     {
       "id": "micron",
       "name": "Micron",
       "type": "memory",
-      "aliases": ["Micron", "MU", "Micron Technology"]
+      "aliases": [
+        "Micron",
+        "MU",
+        "Micron Technology",
+        "마이크론"
+      ]
     },
     {
       "id": "sk_hynix",
       "name": "SK Hynix",
       "type": "memory",
-      "aliases": ["SK Hynix", "Hynix", "SKH"]
+      "aliases": [
+        "SK Hynix",
+        "Hynix",
+        "SKH",
+        "SK하이닉스",
+        "에스케이하이닉스",
+        "하이닉스"
+      ]
     },
     {
       "id": "samsung_electronics",
       "name": "Samsung Electronics",
       "type": "memory",
-      "aliases": ["Samsung Electronics", "Samsung", "SSNLF"]
+      "aliases": [
+        "Samsung Electronics",
+        "Samsung",
+        "SSNLF",
+        "삼성전자",
+        "삼성",
+        "삼전닉스"
+      ]
     },
     {
       "id": "tsmc",
       "name": "TSMC",
       "type": "foundry",
-      "aliases": ["TSMC", "Taiwan Semiconductor", "TSM"]
+      "aliases": [
+        "TSMC",
+        "Taiwan Semiconductor",
+        "TSM",
+        "티에스엠씨",
+        "대만반도체"
+      ]
     },
     {
       "id": "intel",
       "name": "Intel",
       "type": "foundry",
-      "aliases": ["Intel", "INTC"]
+      "aliases": [
+        "Intel",
+        "INTC",
+        "인텔"
+      ]
     },
     {
       "id": "amd",
       "name": "AMD",
       "type": "fabless",
-      "aliases": ["AMD", "Advanced Micro", "Advanced Micro Devices", "Advanced Micro Devices Inc"]
+      "aliases": [
+        "AMD",
+        "Advanced Micro",
+        "Advanced Micro Devices",
+        "Advanced Micro Devices Inc",
+        "에이엠디"
+      ]
     },
     {
       "id": "qualcomm",
       "name": "Qualcomm",
       "type": "fabless",
-      "aliases": ["Qualcomm", "QCOM"]
+      "aliases": [
+        "Qualcomm",
+        "QCOM",
+        "퀄컴"
+      ]
     },
     {
       "id": "broadcom",
       "name": "Broadcom",
       "type": "fabless",
-      "aliases": ["Broadcom", "AVGO"]
+      "aliases": [
+        "Broadcom",
+        "AVGO",
+        "브로드컴"
+      ]
     },
     {
       "id": "asml",
       "name": "ASML",
       "type": "equipment",
-      "aliases": ["ASML", "ASML Holding"]
+      "aliases": [
+        "ASML",
+        "ASML Holding",
+        "에이에스엠엘"
+      ]
     },
     {
       "id": "lam_research",
       "name": "Lam Research",
       "type": "equipment",
-      "aliases": ["Lam Research", "LRCX"]
+      "aliases": [
+        "Lam Research",
+        "LRCX",
+        "램리서치"
+      ]
     },
     {
       "id": "applied_materials",
       "name": "Applied Materials",
       "type": "equipment",
-      "aliases": ["Applied Materials", "AMAT"]
+      "aliases": [
+        "Applied Materials",
+        "AMAT",
+        "어플라이드머티어리얼즈"
+      ]
     },
     {
       "id": "coreweave",
       "name": "CoreWeave",
       "type": "neocloudcompute",
-      "aliases": ["CoreWeave", "coreweave"]
+      "aliases": [
+        "CoreWeave",
+        "coreweave",
+        "코어위브"
+      ]
     },
     {
       "id": "crusoe",
       "name": "Crusoe Energy",
       "type": "neocloudcompute",
-      "aliases": ["Crusoe", "Crusoe Energy"]
+      "aliases": [
+        "Crusoe",
+        "Crusoe Energy",
+        "크루소에너지"
+      ]
     },
     {
       "id": "supply_glut",
       "name": "공급과잉",
       "type": "concept",
-      "aliases": ["supply glut", "과도 공급", "supply oversupply"]
+      "aliases": [
+        "supply glut",
+        "과도 공급",
+        "supply oversupply"
+      ]
     },
     {
       "id": "demand_surge",
       "name": "수요급증",
       "type": "concept",
-      "aliases": ["demand surge", "급증", "수요 폭증"]
+      "aliases": [
+        "demand surge",
+        "급증",
+        "수요 폭증"
+      ]
     },
     {
       "id": "ai_capex",
       "name": "AI CapEx",
       "type": "concept",
-      "aliases": ["AI capex", "AI 투자", "AI capital expenditure"]
+      "aliases": [
+        "AI capex",
+        "AI 투자",
+        "AI capital expenditure"
+      ]
     },
     {
       "id": "cloud_entry",
       "name": "클라우드사업진출",
       "type": "concept",
-      "aliases": ["cloud entry", "cloud business", "cloud expansion"]
+      "aliases": [
+        "cloud entry",
+        "cloud business",
+        "cloud expansion"
+      ]
     },
     {
       "id": "sox_index",
       "name": "Philadelphia Semiconductor Index",
       "type": "market_index",
-      "aliases": ["SOX", "Philadelphia Semiconductor", "Semiconductor Index"]
+      "aliases": [
+        "SOX",
+        "Philadelphia Semiconductor",
+        "Semiconductor Index",
+        "필라델피아반도체지수"
+      ]
     },
     {
       "id": "jensen_huang",
       "name": "Jensen Huang",
       "type": "person",
-      "aliases": ["Jensen Huang", "Huang", "Nvidia CEO"]
+      "aliases": [
+        "Jensen Huang",
+        "Huang",
+        "Nvidia CEO",
+        "젠슨 황",
+        "젠슨황"
+      ]
     },
     {
       "id": "mark_zuckerberg",
       "name": "Mark Zuckerberg",
       "type": "person",
-      "aliases": ["Mark Zuckerberg", "Zuckerberg", "Meta CEO"]
+      "aliases": [
+        "Mark Zuckerberg",
+        "Zuckerberg",
+        "Meta CEO",
+        "마크 저커버그",
+        "저커버그"
+      ]
     },
     {
       "id": "elon_musk",
       "name": "Elon Musk",
       "type": "person",
-      "aliases": ["Elon Musk", "Musk", "Tesla CEO"]
+      "aliases": [
+        "Elon Musk",
+        "Musk",
+        "Tesla CEO",
+        "일론 머스크",
+        "머스크"
+      ]
     },
     {
       "id": "sundar_pichai",
       "name": "Sundar Pichai",
       "type": "person",
-      "aliases": ["Sundar Pichai", "Pichai", "Google CEO"]
+      "aliases": [
+        "Sundar Pichai",
+        "Pichai",
+        "Google CEO",
+        "순다르 피차이",
+        "피차이"
+      ]
     },
     {
       "id": "sam_altman",
       "name": "Sam Altman",
       "type": "person",
-      "aliases": ["Sam Altman", "Altman", "OpenAI CEO"]
+      "aliases": [
+        "Sam Altman",
+        "Altman",
+        "OpenAI CEO",
+        "샘 올트먼",
+        "올트먼"
+      ]
+    },
+    {
+      "id": "blackwell",
+      "name": "Blackwell",
+      "type": "product",
+      "aliases": [
+        "Blackwell",
+        "블랙웰"
+      ],
+      "added_by": "auto_proposal",
+      "confidence": 0.65,
+      "timestamp": "2026-07-03T21:26:51.596956"
+    },
+    {
+      "id": "ai_accelerator",
+      "name": "Ai Accelerator",
+      "type": "product",
+      "aliases": [],
+      "added_by": "auto_proposal",
+      "confidence": 0.65,
+      "timestamp": "2026-07-03T21:27:15.355451"
+    },
+    {
+      "id": "advanced_packaging",
+      "name": "Advanced Packaging",
+      "type": "concept",
+      "aliases": [],
+      "added_by": "auto_proposal",
+      "confidence": 0.65,
+      "timestamp": "2026-07-03T21:27:20.527702"
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "type": "company",
+      "aliases": [],
+      "added_by": "auto_proposal",
+      "confidence": 0.65,
+      "timestamp": "2026-07-03T21:27:37.755860"
+    },
+    {
+      "id": "edge_computing",
+      "name": "Edge Computing",
+      "type": "concept",
+      "aliases": [],
+      "added_by": "auto_proposal",
+      "confidence": 0.65,
+      "timestamp": "2026-07-03T21:27:40.375604"
+    },
+    {
+      "id": "quantum_computing",
+      "name": "Quantum Computing",
+      "type": "concept",
+      "aliases": [],
+      "added_by": "auto_proposal",
+      "confidence": 0.65,
+      "timestamp": "2026-07-03T21:27:45.437775"
+    },
+    {
+      "id": "daeduck_electronics",
+      "name": "Daeduck Electronics",
+      "type": "company",
+      "aliases": [
+        "대덕전자",
+        "Daeduck Electronics"
+      ]
     }
   ],
   "edges": [
@@ -206,13 +410,13 @@
       "source": "cloud_entry",
       "target": "coreweave",
       "relation": "threatens_demand",
-      "weight": 0.90
+      "weight": 0.9
     },
     {
       "source": "meta",
       "target": "nvidia",
       "relation": "demand_driver_of",
-      "weight": 0.60
+      "weight": 0.6
     },
     {
       "source": "amazon",
@@ -230,7 +434,7 @@
       "source": "ai_capex",
       "target": "asml",
       "relation": "demand_driver_of",
-      "weight": 0.70
+      "weight": 0.7
     },
     {
       "source": "ai_capex",
@@ -321,6 +525,26 @@
       "target": "ai_capex",
       "relation": "demand_driver_of",
       "weight": 0.75
+    },
+    {
+      "source": "sk_hynix",
+      "target": "sox_index",
+      "relation": "positive_pressure_on",
+      "weight": 0.4
+    },
+    {
+      "source": "samsung_electronics",
+      "target": "daeduck_electronics",
+      "relation": "supplies_from",
+      "weight": 0.6,
+      "reasoning": "대덕전자가 삼성전자에 반도체 패키징 기판(FC-BGA 등)을 공급"
+    },
+    {
+      "source": "sk_hynix",
+      "target": "daeduck_electronics",
+      "relation": "supplies_from",
+      "weight": 0.6,
+      "reasoning": "대덕전자가 SK하이닉스에 반도체 패키징 기판(FC-BGA 등)을 공급"
     }
   ]
 }

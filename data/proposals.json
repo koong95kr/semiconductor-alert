@@ -13,7 +13,7 @@
       "pubdate": "2026-07-02"
     },
     "timestamp": "2026-07-03T16:39:17.625101",
-    "status": "pending",
+    "status": "approved",
     "suggested_relations": [
       {
         "source": "Groq",
@@ -36,7 +36,8 @@
         "weight": 0.5,
         "reasoning": "Groq(신규) vs AMD 경쟁"
       }
-    ]
+    ],
+    "approved_at": "2026-07-03T21:27:37.761859"
   },
   {
     "id": "a7e47f94cc6fd2c85ed500183bed941c",
@@ -52,7 +53,7 @@
       "pubdate": "2026-07-02"
     },
     "timestamp": "2026-07-03T16:39:17.625101",
-    "status": "pending",
+    "status": "approved",
     "suggested_relations": [
       {
         "source": "ai_capex",
@@ -61,7 +62,8 @@
         "weight": 0.5,
         "reasoning": "AI 투자 트렌드와 Edge Computing의 관련성"
       }
-    ]
+    ],
+    "approved_at": "2026-07-03T21:27:40.381606"
   },
   {
     "id": "213a764809110f674acad86ed1715f08",
@@ -77,7 +79,7 @@
       "pubdate": "2026-07-03"
     },
     "timestamp": "2026-07-03T16:39:17.625101",
-    "status": "pending",
+    "status": "approved",
     "suggested_relations": [
       {
         "source": "ai_capex",
@@ -86,7 +88,8 @@
         "weight": 0.5,
         "reasoning": "AI 투자 트렌드와 Quantum Computing의 관련성"
       }
-    ]
+    ],
+    "approved_at": "2026-07-03T21:27:45.447013"
   },
   {
     "id": "150df617c0e3ed2c71c9348c864b62ff",
@@ -102,7 +105,7 @@
       "pubdate": "2026-07-03"
     },
     "timestamp": "2026-07-03T16:39:17.625101",
-    "status": "pending",
+    "status": "approved",
     "suggested_relations": [
       {
         "source": "ai_capex",
@@ -111,7 +114,8 @@
         "weight": 0.5,
         "reasoning": "AI 투자 트렌드와 Advanced Packaging의 관련성"
       }
-    ]
+    ],
+    "approved_at": "2026-07-03T21:27:20.533071"
   },
   {
     "id": "666b4a7375c9f632976f766147cce416",
@@ -127,7 +131,7 @@
       "pubdate": ""
     },
     "timestamp": "2026-07-03T16:41:07.552788",
-    "status": "pending",
+    "status": "approved",
     "suggested_relations": [
       {
         "source": "ai_capex",
@@ -136,7 +140,8 @@
         "weight": 0.7,
         "reasoning": "AI 투자 증대로 인한 수요"
       }
-    ]
+    ],
+    "approved_at": "2026-07-03T21:27:15.361451"
   },
   {
     "id": "a3553e8f04f8486bb0fd8e750aba741e",
@@ -152,7 +157,8 @@
       "pubdate": ""
     },
     "timestamp": "2026-07-03T20:16:10.414008",
-    "status": "pending",
-    "suggested_relations": []
+    "status": "approved",
+    "suggested_relations": [],
+    "approved_at": "2026-07-03T21:26:51.604648"
   }
 ]

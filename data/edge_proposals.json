@@ -1,0 +1,18 @@
+[
+  {
+    "id": "483b7766b7655431501010a00383f6cf",
+    "source": "daeduck_electronics",
+    "target": "samsung_electronics",
+    "relation": "may_trigger",
+    "weight": 0.3,
+    "reasoning": "Daeduck Electronics과(와) Samsung Electronics이(가) 같은 기사에서 함께 언급됨 (관계 성격 불명확) (규칙 기반 추정 — 검증 필요)",
+    "source_article": {
+      "title": "삼전닉스 스페이스X 고객으로 둔 대덕전자 … 지배구조로 본 주가 저점은 - 매일경제",
+      "url": "https://www.mk.co.kr/news/business/12094750"
+    },
+    "timestamp": "2026-07-10T22:08:38.689539",
+    "status": "rejected",
+    "rejected_at": "2026-07-11T07:57:43.384211",
+    "rejection_reason": "실제 방향/관계로 정정하여 직접 추가함 (samsung_electronics/sk_hynix -> daeduck_electronics, supplies_from)"
+  }
+]

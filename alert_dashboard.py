@@ -3,10 +3,14 @@
 알림 대시보드 - 최신 알림을 한눈에 보기
 """
 
+import sys
 import json
 import os
 from datetime import datetime
 from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 
 def load_latest_alert():
